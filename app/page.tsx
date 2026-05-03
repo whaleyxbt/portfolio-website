@@ -235,7 +235,11 @@ export default function Home() {
         </button>
       </div>
 
-      <section className="readme-window" aria-label="GitHub profile style banner">
+      <section
+        className="readme-window"
+        id="intro"
+        aria-label="GitHub profile style banner"
+      >
         <div className="readme-window__top">
           <code>whaleyxbt / README.md</code>
         </div>
@@ -321,25 +325,33 @@ export default function Home() {
         </aside>
       </section>
 
-      <section className="experience-section" aria-label="Real experience reports">
+      <section
+        className="experience-section"
+        id="reports"
+        aria-label="Real experience reports"
+      >
         <div className="section__heading">
           <p className="eyebrow">{t.experienceLabel as string}</p>
           <h2>{t.experienceTitle as string}</h2>
         </div>
-        <div className="experience-grid">
-          {(t.experienceReports as typeof copy.en.experienceReports).map((report) => (
-            <article className="experience-card" key={report.platform}>
-              <span>{report.platform}</span>
-              <p>{report.summary}</p>
-              <a
-                href={report.href}
-                rel="noreferrer"
-                target="_blank"
-              >
-                {t.openGithub as string}
-              </a>
-            </article>
-          ))}
+        <div className="experience-ledger">
+          {(t.experienceReports as typeof copy.en.experienceReports).map(
+            (report, index) => (
+              <article className="experience-row" key={report.platform}>
+                <div className="experience-row__main">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{report.platform}</strong>
+                  <code>case-file / redacted report</code>
+                </div>
+                <div className="experience-row__details">
+                  <p>{report.summary}</p>
+                  <a href={report.href} rel="noreferrer" target="_blank">
+                    {t.openGithub as string}
+                  </a>
+                </div>
+              </article>
+            ),
+          )}
         </div>
         <div className="more-reports">
           <div>
@@ -356,7 +368,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" id="skills">
         <div className="section__heading">
           <p className="eyebrow">{t.servicesLabel as string}</p>
           <h2>{t.servicesTitle as string}</h2>
@@ -381,26 +393,21 @@ export default function Home() {
               <code>~/stack/capabilities</code>
             </div>
           </div>
-          <div>
-            <h3>{t.stackSecurity as string}</h3>
-            <div className="tags">
-              {securityStack.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h3>{t.stackEngineering as string}</h3>
-            <div className="tags tags--soft">
-              {engineeringStack.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
+          <div className="stack-terminal">
+            <p>
+              <span>$</span> cat stack.txt
+            </p>
+            <p>
+              <strong>security:</strong> {securityStack.join(", ")}
+            </p>
+            <p>
+              <strong>engineering:</strong> {engineeringStack.join(", ")}
+            </p>
           </div>
         </div>
       </section>
 
-      <footer className="footer">
+      <footer className="footer" id="contact">
         <div>
           <p className="eyebrow">{t.contactLabel as string}</p>
           <h2>{t.contactTitle as string}</h2>
