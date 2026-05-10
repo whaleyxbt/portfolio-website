@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import banner from "../media/banner.jpeg";
-import human from "../media/human.jpg";
+import kek from "../media/kek.jpg";
 
 type Lang = "en" | "ru";
 
@@ -290,8 +290,8 @@ export default function Home() {
         <aside className="identity-card" aria-label="Identity card">
           <div className="identity-card__image">
             <Image
-              src={human}
-              alt="Atmospheric silhouette on an escalator"
+              src={kek}
+              alt="kek"
               fill
               sizes="(max-width: 960px) 100vw, 420px"
             />
