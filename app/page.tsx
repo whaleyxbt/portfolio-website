@@ -108,6 +108,7 @@ const copy = {
     stackEngineering: "Development & Engineering",
     contactLabel: "contact with me",
     contactTitle: "Open for small web builds, security research and tooling.",
+    copiedLabel: "copied",
   },
   ru: {
     bannerCaption: "security engineer / researcher / web3 enthusiast",
@@ -189,6 +190,7 @@ const copy = {
     contactLabel: "связаться со мной",
     contactTitle:
       "Открыт к веб-проектам, аудитам безопасности и разработке инструментов.",
+    copiedLabel: "скопировано",
   },
 } satisfies Record<Lang, Record<string, unknown>>;
 
@@ -208,11 +210,23 @@ const contacts = [
     href: "https://github.com/whaleyxbt",
     value: "github.com/whaleyxbt",
   },
+  {
+    label: "Email",
+    value: "zeerool655@gmail.com",
+    copy: true,
+  }
 ];
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
+  const [copiedContact, setCopiedContact] = useState<string | null>(null);
   const t = copy[lang];
+
+  const copyContact = async (value: string) => {
+    await navigator.clipboard.writeText(value);
+    setCopiedContact(value);
+    window.setTimeout(() => setCopiedContact(null), 1600);
+  };
 
   return (
     <main className="shell">
@@ -413,17 +427,30 @@ export default function Home() {
           <h2>{t.contactTitle as string}</h2>
         </div>
         <nav className="footer__links" aria-label="Social links">
-          {contacts.map((contact) => (
-            <a
-              href={contact.href}
-              key={contact.label}
-              rel="noreferrer"
-              target="_blank"
-            >
-              <span>{contact.label}</span>
-              {contact.value}
-            </a>
-          ))}
+          {contacts.map((contact) =>
+            "copy" in contact ? (
+              <button
+                key={contact.label}
+                onClick={() => copyContact(contact.value)}
+                type="button"
+              >
+                <span>{contact.label}</span>
+                {copiedContact === contact.value
+                  ? (t.copiedLabel as string)
+                  : contact.value}
+              </button>
+            ) : (
+              <a
+                href={contact.href}
+                key={contact.label}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <span>{contact.label}</span>
+                {contact.value}
+              </a>
+            ),
+          )}
         </nav>
       </footer>
     </main>
