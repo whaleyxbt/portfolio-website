@@ -839,7 +839,7 @@ h3 {
 }
 
 .footer {
-  align-items: end;
+  align-items: center;
   border-top: 1px solid var(--line);
   display: grid;
   gap: 26px;
